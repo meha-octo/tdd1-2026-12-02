@@ -1,0 +1,32 @@
+full:
+	mvnd clean verify -Pcheck,coverage,mutations
+
+check:
+	mvnd clean verify -Pcheck
+
+clean:
+	mvnd clean
+
+compile:
+  mvnd compile
+
+format:
+	mvnd tidy:pom && mvnd spotless:apply
+
+inspect-issues:
+  mvnd spotbugs:spotbugs spotbugs:gui
+
+lint:
+  mvnd verify -Plint
+
+test:
+	mvnd test
+
+test-coverage:
+	mvnd test -Pcoverage
+
+test-mutations:
+	mvnd test -Pmutations
+
+test-coverage-mutations:
+  mvnd test -Pcoverage,mutations

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/4.10.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://github.com/spotbugs/filter/4.10.0 https://raw.githubusercontent.com/spotbugs/spotbugs/4.10.0/spotbugs/etc/findbugsfilter.xsd">
+  <Match>
+    <Not>
+      <!-- TEMPORARY -->
+      <Bug pattern="FCBL_FIELD_COULD_BE_LOCAL"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="ENMI_ONE_ENUM_VALUE"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="OCP_OVERLY_CONCRETE_PARAMETER"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="LEST_LOST_EXCEPTION_STACK_TRACE"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="EXS_EXCEPTION_SOFTENING_NO_CHECKED"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="EI_EXPOSE_REP2"/>
+    </Not>
+    <And/>
+    <Not>
+      <!-- <Class name="acme.foo.base.domain.Value" /> -->
+      <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+    </Not>
+    <And/>
+    <Not>
+      <Bug pattern="FII_USE_METHOD_REFERENCE"/>
+    </Not>
+  </Match>
+</FindBugsFilter>

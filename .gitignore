@@ -1,0 +1,33 @@
+target/
+.tools/*
+!.tools/.npmrc
+
+# Eclipse JDT
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.pnpm-debug.log
+bin/
+
+# IntelliJ IDEA
+.idea
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+nb-configuration.xml
+
+# VS Code
+.vscode/
+.mvn/.develocity/
