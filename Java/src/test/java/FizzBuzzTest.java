@@ -14,7 +14,8 @@ class FizzBuzzTest {
     // WHEN
     var liste = fizzBuzz.liste();
 
-    Assertions.assertEquals(
+    // THEN
+    var expected =
         List.of(
             "1",
             "2",
@@ -120,7 +121,131 @@ class FizzBuzzTest {
             "Fizz",
             "103",
             "104",
-            "FizzBuzzBazz"),
-        liste);
+            "FizzBuzzBazz");
+
+    // THEN
+    Assertions.assertEquals(expected, liste);
+  }
+
+  @Test
+  @DisplayName("FizzBuzzBazz déclaratif pour 105")
+  void fbb105declaratif() {
+    // GIVEN
+    var fizzBuzz = new FizzBuzz(105);
+
+    // WHEN
+    var liste = fizzBuzz.liste2();
+
+    // THEN
+    var expected =
+        List.of(
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz",
+            "Fizz",
+            "Bazz",
+            "8",
+            "Fizz",
+            "Buzz",
+            "11",
+            "Fizz",
+            "13",
+            "Bazz",
+            "FizzBuzz",
+            "16",
+            "17",
+            "Fizz",
+            "19",
+            "Buzz",
+            "FizzBazz",
+            "22",
+            "23",
+            "Fizz",
+            "Buzz",
+            "26",
+            "Fizz",
+            "Bazz",
+            "29",
+            "FizzBuzz",
+            "31",
+            "32",
+            "Fizz",
+            "34",
+            "BuzzBazz",
+            "Fizz",
+            "37",
+            "38",
+            "Fizz",
+            "Buzz",
+            "41",
+            "FizzBazz",
+            "43",
+            "44",
+            "FizzBuzz",
+            "46",
+            "47",
+            "Fizz",
+            "Bazz",
+            "Buzz",
+            "Fizz",
+            "52",
+            "53",
+            "Fizz",
+            "Buzz",
+            "Bazz",
+            "Fizz",
+            "58",
+            "59",
+            "FizzBuzz",
+            "61",
+            "62",
+            "FizzBazz",
+            "64",
+            "Buzz",
+            "Fizz",
+            "67",
+            "68",
+            "Fizz",
+            "BuzzBazz",
+            "71",
+            "Fizz",
+            "73",
+            "74",
+            "FizzBuzz",
+            "76",
+            "Bazz",
+            "Fizz",
+            "79",
+            "Buzz",
+            "Fizz",
+            "82",
+            "83",
+            "FizzBazz",
+            "Buzz",
+            "86",
+            "Fizz",
+            "88",
+            "89",
+            "FizzBuzz",
+            "Bazz",
+            "92",
+            "Fizz",
+            "94",
+            "Buzz",
+            "Fizz",
+            "97",
+            "Bazz",
+            "Fizz",
+            "Buzz",
+            "101",
+            "Fizz",
+            "103",
+            "104",
+            "FizzBuzzBazz");
+
+    // THEN
+    Assertions.assertEquals(expected, liste);
   }
 }
