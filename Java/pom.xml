@@ -13,9 +13,9 @@
     <maven.compiler.release>${java-sources.version}</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <revision>0.0.1-SNAPSHOT</revision>
-    <java-sources.version>27</java-sources.version>
-    <java-bytecode.version>27</java-bytecode.version>
-    <maven.version>3.9.16</maven.version>
+    <java-sources.version>21</java-sources.version>
+    <java-bytecode.version>21</java-bytecode.version>
+    <maven.version>3.9.15</maven.version>
     <checkstyle.version>14.4.0</checkstyle.version>
     <errorprone.version>2.53.0</errorprone.version>
     <fb-contrib.version>7.7.4</fb-contrib.version>
