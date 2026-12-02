@@ -10,25 +10,7 @@ public class FizzBuzz {
     this.limite = limite;
   }
 
-  public List<String> listeFizzBuzz() {
-    List<String> liste = new ArrayList<>();
-    for (int i = 1; i <= limite; i++) {
-      String remplacement = "";
-      if (i % 3 == 0) {
-        remplacement = "Fizz";
-      }
-      if (i % 5 == 0) {
-        remplacement += "Buzz";
-      }
-      if (remplacement.isEmpty()) {
-        remplacement = String.valueOf(i);
-      }
-      liste.add(remplacement);
-    }
-    return liste;
-  }
-
-  public List<String> listeFizzBuzzBazz() {
+  public List<String> liste() {
     List<String> liste = new ArrayList<>();
     for (int i = 1; i <= limite; i++) {
       String remplacement = "";

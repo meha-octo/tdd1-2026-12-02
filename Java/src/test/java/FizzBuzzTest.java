@@ -5,64 +5,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class FizzBuzzTest {
-
-  @Test
-  @DisplayName("FizzBuzz pour 5")
-  void fb5() {
-    // GIVEN
-    var fizzBuzz = new FizzBuzz(5);
-
-    // WHEN
-    var liste = fizzBuzz.listeFizzBuzz();
-
-    // THEN
-    var expected = List.of("1", "2", "Fizz", "4", "Buzz");
-    Assertions.assertEquals(expected, liste);
-  }
-
-  @Test
-  @DisplayName("FizzBuzz pour 6")
-  void fb6() {
-    // GIVEN
-    var fizzBuzz = new FizzBuzz(6);
-
-    // WHEN
-    var liste = fizzBuzz.listeFizzBuzz();
-
-    // THEN
-    var expected = List.of("1", "2", "Fizz", "4", "Buzz", "Fizz");
-    Assertions.assertEquals(expected, liste);
-  }
-
-  @Test
-  @DisplayName("FizzBuzz pour 15")
-  void fb15() {
-    // GIVEN
-    var fizzBuzz = new FizzBuzz(15);
-
-    // WHEN
-    var liste = fizzBuzz.listeFizzBuzz();
-
-    Assertions.assertEquals(
-        List.of(
-            "1",
-            "2",
-            "Fizz",
-            "4",
-            "Buzz",
-            "Fizz",
-            "7",
-            "8",
-            "Fizz",
-            "Buzz",
-            "11",
-            "Fizz",
-            "13",
-            "14",
-            "FizzBuzz"),
-        liste);
-  }
-
   @Test
   @DisplayName("FizzBuzzBazz pour 105")
   void fbb105() {
@@ -70,7 +12,7 @@ class FizzBuzzTest {
     var fizzBuzz = new FizzBuzz(105);
 
     // WHEN
-    var liste = fizzBuzz.listeFizzBuzzBazz();
+    var liste = fizzBuzz.liste();
 
     Assertions.assertEquals(
         List.of(
