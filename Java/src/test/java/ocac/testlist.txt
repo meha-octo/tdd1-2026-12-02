@@ -1,6 +1,6 @@
  TODO
 
- Le joueur 1 marque 4 point et le joueur 2 marque 1 : 1 WINS 40-15
+
  Le joueur 1 marque 1 point et le joueur 2 marque 4 : 2 WINS 15-40
  Les 2 joueurs marquent quatre points: le score est de deuce
  Le joueur 1 marque 2 point et le joueur 2 marque 4 : 2 WINS 30-40
@@ -21,6 +21,7 @@
  Le joueur 2 marque 5 points: 2 WINS love-40
  Les 2 joueurs marquent un point: le score est de 15-15
  Le joueur 1 marque 2 point et le joueur 2 marque 1 : 30-15
+ Le joueur 1 marque 4 point et le joueur 2 marque 1 : 1 WINS 40-15
 
  WONT DO
 
