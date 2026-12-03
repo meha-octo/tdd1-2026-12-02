@@ -345,4 +345,24 @@ class TennisTest {
     Assertions.assertEquals(expected, game.score());
   }
 
+  @Test
+  @DisplayName("Le score est de 40-40, joueur 2 marque: le score est 2 ADV")
+  void test21() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "2 ADV";
+    Assertions.assertEquals(expected, game.score());
+  }
 }
