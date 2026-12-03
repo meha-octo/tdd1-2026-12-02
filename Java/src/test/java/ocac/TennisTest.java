@@ -27,4 +27,15 @@ class TennisTest {
     var expected = "15-love";
     Assertions.assertEquals(expected, game.score());
   }
+
+  // Le match commence : love-love DONE
+  // Le joueur 1 marque 1 point : 15-love DONE
+  // Le joueur 1 marque 2 points: 30-love
+  // Le joueur 1 marque 3 points: 40-love
+  // Le joueur 1 marque 4 points: 1 WINS 40-love
+  // Le joueur 2 marque 1 point : love-15
+  // Le joueur 2 marque 2 points: love-30
+  // Le joueur 2 marque 3 points: love-40
+  // Le joueur 2 marque 4 points: 2 WINS love-40
+  //
 }
