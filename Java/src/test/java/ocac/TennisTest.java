@@ -237,4 +237,67 @@ class TennisTest {
     var expected = "1 WINS 40-15";
     Assertions.assertEquals(expected, game.score());
   }
+
+  // Le joueur 1 marque 1 point et le joueur 2 marque 4 : 2 WINS 15-40
+  @Test
+  @DisplayName("Le joueur 1 marque 1 point et le joueur 2 marque 4 points: 2 WINS 15-40")
+  void test16() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "2 WINS 15-40";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("Les 2 joueurs marquent quatre points: le score est de DEUCE")
+  void test17() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "DEUCE";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("Les 2 joueurs marquent 5 points: le score est de DEUCE")
+  void test18() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "DEUCE";
+    Assertions.assertEquals(expected, game.score());
+  }
 }
