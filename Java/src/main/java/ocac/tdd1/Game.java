@@ -11,6 +11,12 @@ public class Game {
     if (pointsJoueur1 == 2) {
       return "30-love";
     }
+    if (pointsJoueur1 == 3) {
+      return "40-love";
+    }
+    if (pointsJoueur1 >= 4) {
+      return "1 WINS 40-love";
+    }
     return "love-love";
   }
 

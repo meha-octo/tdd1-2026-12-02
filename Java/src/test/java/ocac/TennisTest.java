@@ -43,11 +43,63 @@ class TennisTest {
     Assertions.assertEquals(expected, game.score());
   }
 
+  @Test
+  @DisplayName("le score est de 30-love, le joueur 1 a marqué 1 point, alors le score est 40-love")
+  void test4() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    // WHEN
+    game.joueur1marque();
+
+    // THEN
+    var expected = "40-love";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le score est de 40-love, le joueur 1 a marqué 1 point, alors le joueur 1 a gagné")
+  void test5() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    // WHEN
+    game.joueur1marque();
+
+    // THEN
+    var expected = "1 WINS 40-love";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le joueur 1 a gagné, il ne peut plus marquer")
+  void test6() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    // WHEN
+    game.joueur1marque();
+
+    // THEN
+    var expected = "1 WINS 40-love";
+    Assertions.assertEquals(expected, game.score());
+  }
+
   // Le match commence : love-love DONE
   // Le joueur 1 marque 1 point : 15-love DONE
   // Le joueur 1 marque 2 points: 30-love DONE
-  // Le joueur 1 marque 3 points: 40-love
-  // Le joueur 1 marque 4 points: 1 WINS 40-love
+  // Le joueur 1 marque 3 points: 40-love DONE
+  // Le joueur 1 marque 4 points: 1 WINS 40-love DONE
+  // Le joueur 1 marque 5 points: 1 WINS 40-love DONE
   // Le joueur 2 marque 1 point : love-15
   // Le joueur 2 marque 2 points: love-30
   // Le joueur 2 marque 3 points: love-40
