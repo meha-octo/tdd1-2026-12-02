@@ -8,7 +8,7 @@ public class Game {
   public String score() {
 
     if (this.pointsJoueur1 >= 4) {
-      return "1 WINS 40-love";
+      return "1 WINS 40-"+ convertPointToScore(this.pointsJoueur2);
     }
 
     if (this.pointsJoueur2 >= 4) {
