@@ -172,7 +172,22 @@ class TennisTest {
     Assertions.assertEquals(expected, game.score());
   }
 
+  @Test
+  @DisplayName("Les 2 joueurs marquent un point: le score est de 15-15")
+  void test12() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
 
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "15-15";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  // Les 2 joueurs marquent un point: le score est de 15-15
   // Le match commence : love-love DONE
   // Le joueur 1 marque 1 point : 15-love DONE
   // Le joueur 1 marque 2 points: 30-love DONE
