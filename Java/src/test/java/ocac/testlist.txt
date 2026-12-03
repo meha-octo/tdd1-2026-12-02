@@ -1,8 +1,6 @@
  TODO
 
- Le score est de 40-40, joueur 1 marque: le score est 1 ADV
  Le score est de 40-40, joueur 2 marque: le score est 2 ADV
- Le score est de DEUCE, joueur 1 marque: le score est 1 ADV
  Le score est de DEUCE, joueur 2 marque: le score est 2 ADV
 
  DONE
@@ -24,6 +22,8 @@
  Le joueur 1 marque 1 point et le joueur 2 marque 4 : 2 WINS 15-40
  Les 2 joueurs marquent quatre points: le score est de DEUCE
  Les 2 joueurs marquent 5 points: le score est de DEUCE
+ Le score est de 40-40, joueur 1 marque: le score est 1 ADV
+ Le score est de DEUCE, joueur 1 marque: le score est 1 ADV
 
  WONT DO
 

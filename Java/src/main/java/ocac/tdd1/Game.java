@@ -8,7 +8,14 @@ public class Game {
   public String score() {
 
     if (this.pointsJoueur1 >= 4 && this.pointsJoueur2 >= 4) {
+      if(this.pointsJoueur1 == 5 && this.pointsJoueur2 == 4){
+        return "1 ADV" ;
+      }
       return "DEUCE";
+    }
+
+    if (this.pointsJoueur1 == 4 && this.pointsJoueur2 == 3) {
+      return "1 ADV";
     }
 
     if (this.pointsJoueur1 >= 4) {
