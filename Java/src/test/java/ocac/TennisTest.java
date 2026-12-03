@@ -94,15 +94,95 @@ class TennisTest {
     Assertions.assertEquals(expected, game.score());
   }
 
+  @Test
+  @DisplayName("le joueur 2 a marqué un point, alors le score est love-15")
+  void test7() {
+    // GIVEN
+    var game = new Game();
+    // WHEN
+    game.joueur2marque();
+    // THEN
+    var expected = "love-15";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le score est de love-15, le joueur 2 a marqué 1 point, alors le score est love-30")
+  void test8() {
+    // GIVEN
+    var game = new Game();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "love-30";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le score est de love-30, le joueur 2 a marqué 1 point, alors le score est love-40")
+  void test9() {
+    // GIVEN
+    var game = new Game();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "love-40";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le score est de love-40, le joueur 2 a marqué 1 point, alors le joueur 2 a gagné")
+  void test10() {
+    // GIVEN
+    var game = new Game();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "2 WINS love-40";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("le joueur 2 a gagné, il ne peut plus marquer")
+  void test11() {
+    // GIVEN
+    var game = new Game();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "2 WINS love-40";
+    Assertions.assertEquals(expected, game.score());
+  }
+
+
   // Le match commence : love-love DONE
   // Le joueur 1 marque 1 point : 15-love DONE
   // Le joueur 1 marque 2 points: 30-love DONE
   // Le joueur 1 marque 3 points: 40-love DONE
   // Le joueur 1 marque 4 points: 1 WINS 40-love DONE
   // Le joueur 1 marque 5 points: 1 WINS 40-love DONE
-  // Le joueur 2 marque 1 point : love-15
-  // Le joueur 2 marque 2 points: love-30
-  // Le joueur 2 marque 3 points: love-40
-  // Le joueur 2 marque 4 points: 2 WINS love-40
-  //
+  // Le joueur 2 marque 1 point : love-15 DONE
+  // Le joueur 2 marque 2 points: love-30 DONE
+  // Le joueur 2 marque 3 points: love-40 DONE
+  // Le joueur 2 marque 4 points: 2 WINS love-40 DONE
+  // Le joueur 2 marque 5 points: 2 WINS love-40 DONE
+
 }
