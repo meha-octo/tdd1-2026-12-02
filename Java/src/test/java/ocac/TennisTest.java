@@ -187,7 +187,22 @@ class TennisTest {
     Assertions.assertEquals(expected, game.score());
   }
 
-  // Les 2 joueurs marquent un point: le score est de 15-15
+  @Test
+  @DisplayName("Le joueur 1 marque 2 point et le joueur 2 marque 1 point : le score est de 30-15")
+  void test13() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "30-15";
+    Assertions.assertEquals(expected, game.score());
+  }
+
   // Le match commence : love-love DONE
   // Le joueur 1 marque 1 point : 15-love DONE
   // Le joueur 1 marque 2 points: 30-love DONE
@@ -199,5 +214,21 @@ class TennisTest {
   // Le joueur 2 marque 3 points: love-40 DONE
   // Le joueur 2 marque 4 points: 2 WINS love-40 DONE
   // Le joueur 2 marque 5 points: 2 WINS love-40 DONE
+
+  // Les 2 joueurs marquent un point: le score est de 15-15 DONE
+  // Le joueur 1 marque 2 point et le joueur 2 marque 1 : 30-15
+  // Le joueur 1 marque 3 point et le joueur 2 marque 1 : 40-15
+  // Le joueur 1 marque 4 point et le joueur 2 marque 1 : 1 WINS 40-15
+  // Le joueur 1 marque 1 point et le joueur 2 marque 2 : 15-30
+  // Le joueur 1 marque 1 point et le joueur 2 marque 3 : 15-40
+  // Le joueur 1 marque 1 point et le joueur 2 marque 4 : 2 WINS 15-40
+
+  // Les 2 joueurs marquent deux points: le score est de 30-30
+  // Les 2 joueurs marquent trois points: le score est de 40-40
+  // Les 2 joueurs marquent quatre points: le score est de deuce
+  // Le joueur 1 marque 2 point et le joueur 2 marque 3 : 30-40
+  // Le joueur 1 marque 2 point et le joueur 2 marque 4 : 2 WINS 30-40
+  // Le joueur 1 marque 4 point et le joueur 2 marque 2 : 1 WINS 40-30
+  // Le joueur 1 marque 3 point et le joueur 2 marque 2 : 40-30
 
 }

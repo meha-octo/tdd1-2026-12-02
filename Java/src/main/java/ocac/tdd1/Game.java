@@ -6,39 +6,33 @@ public class Game {
   private int pointsJoueur2 = 0;
 
   public String score() {
-    if (pointsJoueur1 == 1) {
-      return "15-love";
-    }
-    if (pointsJoueur1 == 2) {
-      return "30-love";
-    }
-    if (pointsJoueur1 == 3) {
-      return "40-love";
-    }
-    if (pointsJoueur1 >= 4) {
+
+    if (this.pointsJoueur1 >= 4) {
       return "1 WINS 40-love";
     }
 
-    if (pointsJoueur2 == 1){
-      return "love-15";
-    }
-    if (pointsJoueur2 == 2){
-      return "love-30";
-    }
-    if (pointsJoueur2 == 3){
-      return "love-40";
-    }
-    if (pointsJoueur2 >= 4) {
+    if (this.pointsJoueur2 >= 4) {
       return "2 WINS love-40";
     }
-    return "love-love";
+
+    return convertPointToScore(this.pointsJoueur1) + "-" + convertPointToScore(this.pointsJoueur2);
   }
 
   public void joueur1marque() {
-    pointsJoueur1 += 1;
+    this.pointsJoueur1 += 1;
   }
 
   public void joueur2marque() {
-    pointsJoueur2 += 1;
+    this.pointsJoueur2 += 1;
+  }
+
+  private static String convertPointToScore(int point) {
+
+    return switch (point) {
+      case 1 -> "15";
+      case 2 -> "30";
+      case 3 -> "40";
+      default -> "love";
+    };
   }
 }
