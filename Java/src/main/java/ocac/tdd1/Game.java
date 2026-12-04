@@ -30,6 +30,10 @@ public class Game {
     return convertPointToScore(this.pointsJoueur1) + "-" + convertPointToScore(this.pointsJoueur2);
   }
 
+  public String score2(){
+    return "love-ALL";
+  }
+
   public void joueur1marque() {
     this.pointsJoueur1 += 1;
   }

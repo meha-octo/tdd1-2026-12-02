@@ -6,15 +6,17 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class TennisTest {
+
   @Test
-  @DisplayName("le match commence, le score est love-love")
-  void test1() {
+  @DisplayName("le match commence, le score est love-ALL")
+  void testLoveAll() {
     // GIVEN
     var game = new Game();
     // THEN
-    var expected = "love-love";
-    Assertions.assertEquals(expected, game.score());
+    var expected = "love-ALL";
+    Assertions.assertEquals(expected, game.score2());
   }
+
 
   @Test
   @DisplayName("le joueur 1 a marqué un point, alors le score est 15-love")
@@ -185,6 +187,21 @@ class TennisTest {
     // THEN
     var expected = "15-15";
     Assertions.assertEquals(expected, game.score());
+  }
+
+  @Test
+  @DisplayName("Les 2 joueurs marquent un point: le score est de 15-ALL")
+  void testQuinzeALL() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "15-ALL";
+    Assertions.assertEquals(expected, game.score2());
   }
 
   @Test

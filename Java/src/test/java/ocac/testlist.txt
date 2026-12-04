@@ -1,9 +1,8 @@
  TODO
 
-
+ Remplacer love-love 15-15 30-30 40-40 par love-ALL 15-ALL 30-ALL 40-ALL
 
  DONE
-
  Le match commence : love-love
  Le joueur 1 marque 1 point : 15-love
  Le joueur 1 marque 2 points: 30-love
