@@ -7,18 +7,19 @@ public class Game {
 
   public String score() {
 
-    if (this.pointsJoueur1 >= 4 && this.pointsJoueur2 >= 4) {
-      if(this.pointsJoueur1 == 5 && this.pointsJoueur2 == 4){
-        return "1 ADV" ;
+    if(this.pointsJoueur2 >= 4){
+      if(this.pointsJoueur2 - this.pointsJoueur1 == 1){
+        return "2 ADV";
       }
-      return "DEUCE";
     }
 
-    if (this.pointsJoueur1 == 4 && this.pointsJoueur2 == 3) {
-      return "1 ADV";
-    }
-
-    if (this.pointsJoueur1 >= 4) {
+    if(this.pointsJoueur1 >= 4){
+      if(this.pointsJoueur1 - this.pointsJoueur2 == 1){
+        return "1 ADV";
+      }
+      if(this.pointsJoueur2 >= 4) {
+        return "DEUCE";
+      }
       return "1 WINS 40-" + convertPointToScore(this.pointsJoueur2);
     }
 

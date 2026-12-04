@@ -365,4 +365,27 @@ class TennisTest {
     var expected = "2 ADV";
     Assertions.assertEquals(expected, game.score());
   }
+
+  @Test
+  @DisplayName("Le score est de DEUCE, joueur 2 marque: le score est 2 ADV")
+  void test22() {
+    // GIVEN
+    var game = new Game();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+    game.joueur1marque();
+
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+    game.joueur2marque();
+
+    // WHEN
+    game.joueur2marque();
+
+    // THEN
+    var expected = "2 ADV";
+    Assertions.assertEquals(expected, game.score());
+  }
 }
