@@ -7,17 +7,17 @@ public class Game {
 
   public String score() {
 
-    if(this.pointsJoueur2 >= 4){
-      if(this.pointsJoueur2 - this.pointsJoueur1 == 1){
+    if (this.pointsJoueur2 >= 4) {
+      if (this.pointsJoueur2 - this.pointsJoueur1 == 1) {
         return "2 ADV";
       }
     }
 
-    if(this.pointsJoueur1 >= 4){
-      if(this.pointsJoueur1 - this.pointsJoueur2 == 1){
+    if (this.pointsJoueur1 >= 4) {
+      if (this.pointsJoueur1 - this.pointsJoueur2 == 1) {
         return "1 ADV";
       }
-      if(this.pointsJoueur2 >= 4) {
+      if (this.pointsJoueur2 >= 4) {
         return "DEUCE";
       }
       return "1 WINS 40-" + convertPointToScore(this.pointsJoueur2);
@@ -27,11 +27,12 @@ public class Game {
       return "2 WINS " + convertPointToScore(this.pointsJoueur1) + "-40";
     }
 
-    return convertPointToScore(this.pointsJoueur1) + "-" + convertPointToScore(this.pointsJoueur2);
-  }
+    if (this.pointsJoueur1 == this.pointsJoueur2) {
 
-  public String score2(){
-    return "love-ALL";
+      return convertPointToScore(this.pointsJoueur1) + "-ALL";
+    }
+
+    return convertPointToScore(this.pointsJoueur1) + "-" + convertPointToScore(this.pointsJoueur2);
   }
 
   public void joueur1marque() {

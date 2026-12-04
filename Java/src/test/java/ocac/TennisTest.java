@@ -14,9 +14,8 @@ class TennisTest {
     var game = new Game();
     // THEN
     var expected = "love-ALL";
-    Assertions.assertEquals(expected, game.score2());
+    Assertions.assertEquals(expected, game.score());
   }
-
 
   @Test
   @DisplayName("le joueur 1 a marqué un point, alors le score est 15-love")
@@ -175,21 +174,6 @@ class TennisTest {
   }
 
   @Test
-  @DisplayName("Les 2 joueurs marquent un point: le score est de 15-15")
-  void test12() {
-    // GIVEN
-    var game = new Game();
-    game.joueur1marque();
-
-    // WHEN
-    game.joueur2marque();
-
-    // THEN
-    var expected = "15-15";
-    Assertions.assertEquals(expected, game.score());
-  }
-
-  @Test
   @DisplayName("Les 2 joueurs marquent un point: le score est de 15-ALL")
   void testQuinzeALL() {
     // GIVEN
@@ -201,7 +185,7 @@ class TennisTest {
 
     // THEN
     var expected = "15-ALL";
-    Assertions.assertEquals(expected, game.score2());
+    Assertions.assertEquals(expected, game.score());
   }
 
   @Test
