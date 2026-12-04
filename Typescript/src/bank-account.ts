@@ -5,16 +5,10 @@ export class BankAccount {
   #mouvements: Array<Mouvement>
   #horloge: Horloge
 
-  constructor(solde: number, horloge?: Horloge) {
+  constructor(solde: number, horloge: Horloge) {
     this.#solde = solde
     this.#mouvements = []
-    this.#horloge =
-      horloge ??
-      new (class implements Horloge {
-        maintenant(): Date {
-          return new Date()
-        }
-      })()
+    this.#horloge = horloge
   }
 
   solde(): number {
