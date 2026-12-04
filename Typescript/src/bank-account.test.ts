@@ -1,5 +1,6 @@
-import { test, expect } from "vitest"
+import { test, expect, vi } from "vitest"
 import { BankAccount } from "./bank-account"
+import { Horloge } from "./horloge"
 
 test("Connaître le solde du compte quand il est à 500", () => {
   // GIVEN
@@ -43,7 +44,16 @@ test("Pour un compte existant ayant un solde de 500, quand on fait un retrait de
 
 test("Pour un compte existant ayant un solde de 500, quand on dépose 135 puis que l'on retire 90, on récupère la liste des transactions sous forme DATE | TRANSACTION | BALANCE", () => {
   // GIVEN
-  const account = new BankAccount(500)
+  const horloge: Horloge = new (class implements Horloge {
+    #calls = 0
+    maintenant(): Date {
+      this.#calls += 1
+      return this.#calls === 1
+        ? new Date("2026-12-04T00:00:00.000Z")
+        : new Date("2026-12-04T01:00:00.000Z")
+    }
+  })()
+  const account = new BankAccount(500, horloge)
 
   // WHEN
   account.deposer(135)
@@ -53,12 +63,12 @@ test("Pour un compte existant ayant un solde de 500, quand on dépose 135 puis q
   const transactions = account.mouvements()
   expect(transactions).toStrictEqual([
     {
-      date: "2026-12-04",
+      date: "2026-12-04T00:00:00.000Z",
       transaction: +135,
       balance: 635,
     },
     {
-      date: "2026-12-04",
+      date: "2026-12-04T01:00:00.000Z",
       transaction: -90,
       balance: 545,
     },

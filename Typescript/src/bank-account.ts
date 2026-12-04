@@ -1,10 +1,20 @@
+import { Horloge } from "./horloge"
+
 export class BankAccount {
   #solde: number
   #mouvements: Array<Mouvement>
+  #horloge: Horloge
 
-  constructor(solde: number) {
+  constructor(solde: number, horloge?: Horloge) {
     this.#solde = solde
     this.#mouvements = []
+    this.#horloge =
+      horloge ??
+      new (class implements Horloge {
+        maintenant(): Date {
+          return new Date()
+        }
+      })()
   }
 
   solde(): number {
@@ -26,7 +36,7 @@ export class BankAccount {
   #effectuerMouvement(transaction: number): void {
     this.#solde += transaction
     this.#mouvements.push({
-      date: new Date().toISOString().replace(/T.*/, ""),
+      date: this.#horloge.maintenant().toISOString(),
       transaction,
       balance: this.#solde,
     })
