@@ -1,0 +1,28 @@
+{
+  "name": "tdd1",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-istanbul": "^5.1.2",
+    "knip": "^6.51.1",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "check": "npm tsc --noEmit && npm test && npm lint && npm format:check",
+    "format": "prettier --write src",
+    "lint": "knip && oxlint src",
+    "lint:fix": "knip --fix && oxlint src --fix",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": "^26.14.0"
+  },
+  "packageManager": "npm"
+}

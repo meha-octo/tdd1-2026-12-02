@@ -1,6 +1,8 @@
 target/
 .tools/*
 !.tools/.npmrc
+coverage
+node_modules
 
 # Eclipse JDT
 .apt_generated

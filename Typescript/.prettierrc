@@ -1,0 +1,12 @@
+{
+  "printWidth": 100,
+  "semi": false,
+  "overrides": [
+    {
+      "files": [".c8rc"],
+      "options": {
+        "parser": "json"
+      }
+    }
+  ]
+}
